@@ -1,0 +1,81 @@
+.sidebar{overflow-y:auto}
+#task-python{margin-bottom:20px;min-width:0}
+#task-python .py-toggle{margin-bottom:12px}
+#task-python .py-toggle[aria-expanded=false]{margin-bottom:0}
+#python-lab{container-type:inline-size;min-width:0}
+.py-shell{--mono:Consolas,"SFMono-Regular",ui-monospace,monospace;padding:0;overflow:hidden;font-size:.875rem}
+.py-tools,.py-line,.py-foot,.py-file,.py-buttons{display:flex;align-items:center;gap:10px}
+.py-tools{padding:14px 18px;gap:18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.py-file{font:600 .94rem var(--mono);letter-spacing:-.3px}
+.py-file .icon{color:var(--blue);width:22px;height:22px}
+.py-buttons{margin-left:auto;gap:7px}
+.py-buttons .icon-btn{width:38px;height:38px}
+.py-run{min-width:134px;min-height:40px;padding:8px 13px}
+.py-run.primary svg{fill:currentColor}
+.py-picker{position:relative;min-width:0;flex:0 1 270px}
+.py-picker select{width:100%;border:1px solid var(--line);border-radius:8px;background:#f7f9fd;color:#465675;appearance:none;padding:9px 35px 9px 12px;font-size:.875rem;cursor:pointer;text-overflow:ellipsis}
+.py-picker:after{content:'';position:absolute;top:calc(50% - 5px);right:15px;width:7px;height:7px;border:solid #586785;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.py-work{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);--editor-height:clamp(390px,56vh,720px)}
+.py-source,.py-io,.py-out,.py-in{min-width:0;min-height:0}
+.py-source{border-right:1px solid var(--line);background:#fafbff;overflow:hidden}
+.py-source textarea,.py-source .CodeMirror,.py-io textarea,.py-out pre{font:1rem/1.65 var(--mono);color:#223459}
+.py-source>textarea,.py-io textarea{border:0;display:block;padding:14px 18px;resize:none;outline-offset:-3px;outline-color:var(--blue);width:100%;background:transparent}
+.py-source>textarea,.py-source .CodeMirror{height:var(--editor-height);background:transparent}
+.py-source .CodeMirror-lines{padding:17px 0}
+.py-source .CodeMirror pre.CodeMirror-line,.py-source .CodeMirror pre.CodeMirror-line-like{padding:0 14px}
+.py-source .CodeMirror-gutters{background:#f3f5fc;border-right:1px solid #e8ecf7;min-width:44px}
+.py-source .CodeMirror-linenumber{color:#7986a0;padding:0 10px 0 4px;min-width:29px;font-size:.875rem}
+.py-source .cm-keyword{color:#8644bf;font-weight:600}
+.py-source .cm-builtin,.py-source .cm-def{color:#314cdc}
+.py-source .cm-string{color:#08745a}
+.py-source .cm-number{color:#b24c16}
+.py-source .cm-operator{color:#5741ae}
+.py-source .cm-comment{color:#647491;font-style:italic}
+.py-source .CodeMirror-selected{background:#dce4ff!important}
+.py-io{display:grid;grid-template-rows:38% 1fr;height:var(--editor-height)}
+.py-in,.py-out{display:flex;flex-direction:column}
+.py-line,.py-foot{justify-content:space-between;padding:0 18px}
+.py-line{min-height:47px;font-weight:700}
+.py-line code{font-size:.875rem;color:var(--muted);font-weight:400}
+.py-line label{white-space:nowrap}
+.py-attach{color:var(--blue);font-weight:600;padding:6px 0 6px 6px;background:transparent;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.py-attach:hover{text-decoration:underline}
+.py-io textarea,.py-out pre{flex:1;min-height:0;overflow:auto;padding:2px 18px 15px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.py-io textarea::placeholder,.py-out .py-empty{color:var(--muted);font:400 .875rem/1.5 "Segoe UI",sans-serif}
+.py-out{border-top:1px solid var(--line)}
+.py-status,.py-foot{font-size:.8125rem;font-weight:500;color:#64738a}
+.py-status[data-kind=ok]{color:var(--green)}
+.py-status[data-kind=error],.py-out .py-failed{color:#b03b47}
+.py-foot{border-top:1px solid var(--line);padding-block:11px;flex-wrap:wrap}
+#task-python .py-work{--editor-height:260px}
+#task-python .py-shell{box-shadow:none}
+@container (max-width:760px){
+  .py-work{grid-template-columns:100%;--editor-height:320px}
+  .py-source{border:0;border-bottom:1px solid var(--line)}
+  .py-io{height:188px;grid-template-columns:40% minmax(0,1fr);grid-template-rows:1fr}
+  .py-out{border:0;border-left:1px solid var(--line)}
+  .py-tools{gap:10px;padding:12px}
+  .py-picker{flex:1 1 150px}
+  .py-line,.py-foot,.py-io textarea,.py-out pre{padding-inline:12px}
+}
+@container (max-width:550px){
+  .py-picker{order:3;flex:1 0 100%}
+  .py-work{--editor-height:250px}
+  .py-io{height:265px;grid-template-columns:100%;grid-template-rows:105px 1fr}
+  .py-out{border:0;border-top:1px solid var(--line)}
+  .py-foot span+span{display:none}
+  .py-source .CodeMirror-gutters{min-width:30px}
+  .py-source .CodeMirror-linenumber{min-width:20px;padding:0 6px 0 3px}
+  .py-source .CodeMirror pre.CodeMirror-line,.py-source .CodeMirror pre.CodeMirror-line-like{padding:0 8px}
+  .py-buttons{gap:5px}
+  .py-run{min-width:0;padding:8px}
+  .py-file .icon{display:none}
+}
+@container (max-width:330px){
+  .py-file{display:none}
+  .py-buttons{width:100%}
+  .py-run{flex:1}
+}
+@media(max-width:1100px){.practice-layout{grid-template-columns:minmax(0,1fr) 225px}}
+@media(max-width:680px){.practice-layout{grid-template-columns:minmax(0,1fr)}.page-head:has(a[href="#python"]){flex-wrap:wrap}}
+@media(max-height:850px){.side-note{display:none}.brand{margin-bottom:16px}.nav-label{margin-top:16px}}
